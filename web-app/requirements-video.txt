@@ -1,0 +1,4 @@
+# Dependencies for local video extraction; kept separate from web/Vercel dependencies.
+ultralytics
+mediapipe
+opencv-python

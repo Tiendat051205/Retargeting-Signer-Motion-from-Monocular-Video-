@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Thực hành 5 ký hiệu tiếng Việt với avatar 3D.">
+  <meta name="theme-color" content="#f6f5f0">
+  <title>Ký hiệu — Từ tiếng Việt đến chuyển động</title>
+  <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script type="importmap">{{ import_map | tojson }}</script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Ký hiệu — Trang chủ">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none"><path d="M10 24V12a2 2 0 0 1 4 0v6V7a2 2 0 0 1 4 0v11V9a2 2 0 0 1 4 0v10-5a2 2 0 0 1 4 0v8c0 5-3 8-8 8h-1c-3 0-5-2-7-4l-4-5a2 2 0 0 1 3-3l3 3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span>Ký hiệu<span class="brand-caption">PHÒNG THỰC HÀNH</span></span>
+    </a>
+    <div class="header-right"><span class="prototype-tag">Bản thử nghiệm</span><a href="#pipeline">Xem luồng xử lý <span aria-hidden="true">↗</span></a></div>
+  </header>
+
+  <main class="workspace">
+    <section class="input-column" aria-labelledby="page-title">
+      <p class="eyebrow"><span class="tiny-line"></span> TIẾNG VIỆT → NGÔN NGỮ KÝ HIỆU</p>
+      <h1 id="page-title">Từ ngữ,<br>thành <em>chuyển động.</em></h1>
+      <p class="intro">Khám phá cách một từ được biểu đạt bằng đôi tay. Bắt đầu với 5 ký hiệu trong thư viện.</p>
+
+      <form id="translate-form" novalidate>
+        <div class="field-heading"><label for="text-input">Bạn muốn biểu đạt từ nào?</label><span id="character-count">0 / 500</span></div>
+        <div class="text-field"><textarea id="text-input" name="text" rows="3" maxlength="500" spellcheck="false" placeholder="Ví dụ: cái bát, điện thoại, áo" aria-describedby="input-hint form-error">cái bát</textarea></div>
+        <p id="input-hint" class="hint">Nhập một từ hoặc danh sách, ngăn cách bằng dấu phẩy.</p>
+        <p id="form-error" class="form-error" role="alert" hidden></p>
+        <button id="submit-button" class="button button-primary" type="submit" disabled><span>Chuyển thành ký hiệu</span><span aria-hidden="true">↗</span></button>
+      </form>
+
+      <section class="library" aria-labelledby="library-title">
+        <div class="section-heading"><h2 id="library-title">Thử một ký hiệu</h2><span id="catalog-count" class="count-badge">05</span></div>
+        <div id="quick-signs" class="quick-signs" aria-label="Các ký hiệu có thể thử"></div>
+        <button class="text-button" id="play-all" type="button" disabled>Thử lần lượt cả 5 <span aria-hidden="true">→</span></button>
+      </section>
+
+      <section class="sequence-section" aria-labelledby="sequence-heading">
+        <div class="section-heading"><h2 id="sequence-heading">Chuỗi ký hiệu</h2><span id="sequence-count" class="secondary-label">Chưa có chuỗi</span></div>
+        <ol id="sequence-list" class="sequence-list"><li class="empty-state">Chọn một từ rồi nhấn chuyển để bắt đầu.</li></ol>
+      </section>
+    </section>
+
+    <section class="viewer-column" aria-label="Avatar thực hiện ngôn ngữ ký hiệu">
+      <div class="viewer-card">
+        <div class="viewer-topbar"><span class="viewer-label"><span class="status-dot" id="model-dot"></span><span id="model-status" role="status">Đang tải avatar…</span></span><span class="viewer-caption">AVATAR 3D</span></div>
+        <div id="avatar-stage" class="avatar-stage">
+          <div class="stage-halo" aria-hidden="true"></div>
+          <div class="loading-overlay" id="model-loading" role="status"><span class="spinner" aria-hidden="true"></span><p id="loading-message">Đang chuẩn bị chuyển động…</p><button id="retry-model" type="button" class="button button-outline" hidden>Tải lại</button></div>
+          <div class="view-switch" role="group" aria-label="Góc nhìn avatar"><button id="front-view" class="view-button active" type="button" aria-pressed="true">Chính diện</button><button id="angle-view" class="view-button" type="button" aria-pressed="false">Góc nghiêng</button></div>
+          <div class="current-sign" aria-live="polite"><span class="current-sign-label">ĐANG BIỂU ĐẠT</span><strong id="current-word">Sẵn sàng</strong><span id="current-position">Chọn từ để bắt đầu</span></div>
+          <span class="orbit-hint">Kéo để xoay · Cuộn để thu phóng</span>
+        </div>
+        <div class="playback-panel">
+          <div class="playback-heading"><span id="playback-status" role="status">Đang chuẩn bị avatar</span><span id="playback-time">0:00 / 0:00</span></div>
+          <div class="progress-track" id="playback-progress" role="progressbar" aria-label="Tiến độ chuỗi ký hiệu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progress-fill"></div></div>
+          <div class="playback-controls"><div class="transport"><button id="pause-button" type="button" class="button button-control" disabled><span id="pause-label">Tạm dừng</span></button><button id="stop-button" type="button" class="button button-quiet" disabled>Dừng</button></div><label class="speed-label" for="speed-select">Tốc độ <select id="speed-select"><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></label></div>
+        </div>
+      </div>
+      <p class="review-note"><span aria-hidden="true">◌</span> Các tư thế là bản dựng thử, cần người dùng ngôn ngữ ký hiệu kiểm chứng.</p>
+    </section>
+
+    <section id="pipeline" class="pipeline-section" aria-labelledby="pipeline-title">
+      <div class="pipeline-title"><span class="eyebrow">BÊN TRONG QUÁ TRÌNH</span><h2 id="pipeline-title">Từ văn bản đến chuyển động</h2><p id="pipeline-description">Thư viện hiện hỗ trợ 5 từ/cụm từ. Mỗi mục được nối với một chuyển động đã chuẩn bị.</p></div>
+      <div class="pipeline-steps">
+        <div class="pipeline-step"><span class="step-number">01</span><div><h3>Văn bản</h3><p id="pipeline-text">cái bát</p></div></div>
+        <span class="step-arrow" aria-hidden="true">→</span>
+        <div class="pipeline-step"><span class="step-number">02</span><div><h3>Gloss</h3><code id="pipeline-gloss">—</code></div></div>
+        <span class="step-arrow" aria-hidden="true">→</span>
+        <div class="pipeline-step"><span class="step-number">03</span><div><h3>Chuyển động</h3><code id="pipeline-clip">—</code></div></div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><span>Ký hiệu <span class="footer-dot">·</span> Một thử nghiệm kết nối bằng chuyển động</span><span>Tiếng Việt / 5 ký hiệu</span></footer>
+  <noscript><p class="noscript-message">Vui lòng bật JavaScript để hiển thị và điều khiển avatar 3D.</p></noscript>
+  <script id="app-config" type="application/json">{{ app_config | tojson }}</script>
+  <script type="module" src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

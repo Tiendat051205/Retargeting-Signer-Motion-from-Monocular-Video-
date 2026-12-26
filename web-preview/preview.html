@@ -1,0 +1,29 @@
+<!doctype html><html lang="vi"><meta charset="utf-8">
+<title>Avatar 3D · Xem trước</title>
+<style>body{margin:0;background:#f5f3ee;font:16px system-ui;color:#24272c}main{max-width:850px;margin:24px auto;padding:18px;background:white;border-radius:14px}h1{font-size:26px;margin:0 0 8px;color:#961c27}#view{height:650px;background:#65717d;border-radius:10px;overflow:hidden}canvas{display:block;width:100%;height:100%}p{margin:8px 0 16px}</style>
+<main><h1>Avatar 3D · Video-to-Avatar</h1><p>Đoạn 657423070 · Xem trước chuyển động đã ánh xạ</p><div id="view"></div><p id="status">Đang tải mô hình…</p></main>
+<script type="importmap">{"imports":{"three":"/vendor/build/three.module.js","three/addons/":"/vendor/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+const box=document.querySelector('#view'), status=document.querySelector('#status');
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x65717d);
+const camera=new THREE.PerspectiveCamera(32,1,.1,30);
+camera.position.set(0,1.38,2.45);camera.lookAt(0,1.28,0);
+const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+renderer.setSize(box.clientWidth,box.clientHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;box.append(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xfffbef,0xb8bbaa,2.2));
+for(const [color,intensity,x,y,z] of [[0xfff1df,3.1,3,5,4],[0xe4ecff,1.2,-3,2,3],[0xffffff,1.5,1,3,-2]]){
+const l=new THREE.DirectionalLight(color,intensity);l.position.set(x,y,z);scene.add(l);}
+camera.aspect=box.clientWidth/box.clientHeight;camera.updateProjectionMatrix();
+new GLTFLoader().load('/avatar_preview.glb',async gltf=>{
+scene.add(gltf.scene);const mixer=new THREE.AnimationMixer(gltf.scene);
+if(gltf.animations.length)mixer.clipAction(gltf.animations[0]).play();
+mixer.setTime(24/30);renderer.render(scene,camera);
+status.textContent='Frame 25 / 60 · Three.js';
+const blob=await new Promise(r=>renderer.domElement.toBlob(r,'image/png'));
+await fetch('/capture',{method:'POST',body:blob});
+status.textContent='Frame 25 / 60 · Three.js · Đã lưu ảnh xem trước';
+},undefined,e=>{status.textContent='Không tải được mô hình: '+e;});
+</script></html>

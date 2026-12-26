@@ -1,0 +1,72 @@
+[
+  {
+    "input": "cái bát",
+    "gloss": "CAI_BAT",
+    "clip": "SIGN_CAI_BAT",
+    "frame_start": 1,
+    "frame_end": 72,
+    "fps": 24,
+    "hold_frames": [
+      20,
+      44
+    ],
+    "review_status": "draft",
+    "reference_url": "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2020/6/31603/31697-1-2020671-67217-2020-tt-bgddt.pdf#page=19"
+  },
+  {
+    "input": "điện thoại",
+    "gloss": "DIEN_THOAI",
+    "clip": "SIGN_DIEN_THOAI",
+    "frame_start": 1,
+    "frame_end": 72,
+    "fps": 24,
+    "hold_frames": [
+      20,
+      44
+    ],
+    "review_status": "draft",
+    "reference_url": "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2020/6/31603/31697-1-2020671-67217-2020-tt-bgddt.pdf#page=44"
+  },
+  {
+    "input": "áo",
+    "gloss": "AO",
+    "clip": "SIGN_AO",
+    "frame_start": 1,
+    "frame_end": 72,
+    "fps": 24,
+    "hold_frames": [
+      20,
+      44
+    ],
+    "review_status": "draft",
+    "reference_url": "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2020/6/31603/31697-1-2020671-67217-2020-tt-bgddt.pdf#page=9"
+  },
+  {
+    "input": "đứng",
+    "gloss": "DUNG",
+    "clip": "SIGN_DUNG",
+    "frame_start": 1,
+    "frame_end": 72,
+    "fps": 24,
+    "hold_frames": [
+      20,
+      44
+    ],
+    "review_status": "draft",
+    "reference_url": "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2020/6/31603/31697-1-2020671-67217-2020-tt-bgddt.pdf#page=46"
+  },
+  {
+    "input": "con bò",
+    "gloss": "CON_BO",
+    "clip": "SIGN_CON_BO",
+    "frame_start": 1,
+    "frame_end": 72,
+    "fps": 24,
+    "hold_frames": [
+      20,
+      44
+    ],
+    "review_status": "draft",
+    "reference_url": "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2020/6/31603/31697-1-2020671-67217-2020-tt-bgddt.pdf#page=32"
+  }
+]

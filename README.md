@@ -10,7 +10,7 @@ README này hướng dẫn chạy luồng video-to-avatar. Thư mục `web-app/`
    - **Windows:** tải bộ cài `.msi`/`.exe`, mở bộ cài và làm theo hướng dẫn.
    - **macOS:** tải file `.dmg`, mở file rồi kéo Blender vào thư mục **Applications**.
    - **Linux:** tải gói phù hợp, giải nén; chạy Blender từ thư mục vừa giải nén hoặc cài qua trình quản lý gói của bản Linux đang dùng.
-4. Mở Blender một lần sau khi cài. Dự án này được tạo và kiểm tra với Blender 5.1.0; nên dùng Blender 5.x để chạy script và file `.blend` đi kèm.
+4. Mở Blender một lần sau khi cài. Dự án này được tạo và kiểm `tra với Blender 5.1.0; nên dùng Blender 5.x để chạy script và file `.blend` đi kèm.
 5. Kiểm tra Blender trong Terminal (macOS/Linux) hoặc PowerShell (Windows):
 
 ```bash
